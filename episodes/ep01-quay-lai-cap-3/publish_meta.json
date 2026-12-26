@@ -1,0 +1,34 @@
+{
+  "episode_id": "ep01-quay-lai-cap-3",
+  "video_path": "out/ep01-quay-lai-cap-3-1080p.mp4",
+  "thumbnail_path": "out/poster.jpg",
+  "title": "Nếu Bạn Có Thể Quay Lại Thời Cấp III, Bạn Sẽ Thay Đổi Những Gì?",
+  "description": "Nếu sáng mai mở mắt ra, bạn thấy mình đang ngồi lại bàn cuối lớp 12A với toàn bộ ký ức của 10 năm sau — bạn sẽ mua Bitcoin, ghi nhớ đề thi đại học, hay sửa một điều khác?\n\nChào mừng đến với NẾU LÀ BẠN — nơi mỗi câu chuyện đều được kể dưới góc nhìn của chính bạn. Kể lại điều bạn muốn sửa nhất năm 17 tuổi ở phần bình luận nhé!",
+  "tags": [
+    "nếu là bạn",
+    "sẽ ra sao nếu",
+    "quay lại thời cấp 3",
+    "tuổi 17",
+    "chuyện kể giả tưởng",
+    "hoạt hình kể chuyện",
+    "what if you"
+  ],
+  "category_id": "24",
+  "default_language": "vi",
+  "default_audio_language": "vi",
+  "made_for_kids": false,
+  "publish_at": "2026-12-25T19:00:00+07:00",
+  "subtitles": [
+    {
+      "lang": "vi",
+      "name": "Tiếng Việt",
+      "path": "out/ep01_vi.srt"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "out/ep01_en.srt"
+    }
+  ],
+  "pin_comment": "Nếu sáng mai mở mắt ra bạn đang ngồi lại bàn cuối lớp 12A với toàn bộ ký ức hiện tại, việc ĐẦU TIÊN bạn làm là gì?\n1️⃣ Mua Bitcoin / ghi nhớ đề thi\n2️⃣ Nói điều còn giấu với người ấy\n3️⃣ Khác (kể bên dưới để tập sau mình đưa vào kịch bản nhé!) 👇"
+}

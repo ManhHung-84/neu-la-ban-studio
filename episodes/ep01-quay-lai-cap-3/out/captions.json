@@ -1,0 +1,38 @@
+{
+  "duration": 54.84,
+  "total_duration": 56.0,
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+11%",
+  "cues": [
+    {
+      "text": "Nếu sáng mai mở mắt ra, bạn thấy mình đang ngồi lại ở bàn cuối lớp 12A, với toàn bộ ký ức của 10 năm sau. Bạn sẽ làm gì đầu tiên?",
+      "start": 0.1,
+      "end": 7.989
+    },
+    {
+      "text": "Rất nhiều người nghĩ ngay đến việc mua Bitcoin, hay ghi nhớ đề thi đại học. Nhưng kỳ lạ lắm, khi thực sự quay lại tuổi 17, thứ bạn muốn sửa đầu tiên lại không phải là điểm số.",
+      "start": 8.744,
+      "end": 17.978
+    },
+    {
+      "text": "Điều đầu tiên bạn thay đổi: bạn sẽ không còn ngồi im vì sợ bị chê cười nữa. Bạn dám giơ tay, dám thử sai, và dám nói lời cảm ơn với những người thầy từng mắng bạn chỉ vì muốn bạn tốt hơn.",
+      "start": 18.732,
+      "end": 28.462
+    },
+    {
+      "text": "Điều thứ hai: ở hành lang đầy nắng phượng đỏ năm ấy, bạn sẽ không quay đi vì ngại ngùng. Bạn sẽ nói thẳng điều mình giấu suốt ba năm cấp ba, trước khi tiếng trống bế giảng vang lên.",
+      "start": 28.462,
+      "end": 38.541
+    },
+    {
+      "text": "Nhưng có một sự thật khiến bạn giật mình: bạn không cần cỗ máy thời gian để làm điều đó. Bởi vì 10 năm sau, chính bạn của tương lai cũng đang ước được quay lại đúng ngày hôm nay.",
+      "start": 38.541,
+      "end": 47.888
+    },
+    {
+      "text": "Còn bạn, nếu được quay về năm 17 tuổi, bạn muốn sửa điều gì nhất? Kể lại bên dưới nhé!",
+      "start": 47.888,
+      "end": 54.84
+    }
+  ]
+}

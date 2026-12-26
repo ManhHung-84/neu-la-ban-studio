@@ -1,0 +1,33 @@
+{
+  "episode_id": "ep02-chon-toc-do-moi-sang",
+  "video_path": "out/ep02-chon-toc-do-moi-sang-1080p.mp4",
+  "thumbnail_path": "out/poster.jpg",
+  "title": "Nếu Mỗi Sáng Bạn Được Tự Chọn TỐC ĐỘ Của Mình Thì Sao?",
+  "description": "Sáng nay bạn xoay chiếc đồng hồ trên cổ tay sang mức 500 km/h. Đối thủ vừa bước được 3 bước thì bạn đã về đích và đứng cầm dây chờ sẵn.\n\nNhưng giữa tốc độ nhanh nhất thế giới và tốc độ chậm nhất... đâu mới là lựa chọn khiến bạn hạnh phúc nhất? Bình luận mức tốc độ bạn sẽ chọn sáng mai nhé!",
+  "tags": [
+    "nếu là bạn",
+    "chọn tốc độ mỗi sáng",
+    "siêu năng lực tốc độ",
+    "sẽ ra sao nếu",
+    "hoạt hình kể chuyện",
+    "what if you"
+  ],
+  "category_id": "24",
+  "default_language": "vi",
+  "default_audio_language": "vi",
+  "made_for_kids": false,
+  "publish_at": "2026-12-26T19:00:00+07:00",
+  "subtitles": [
+    {
+      "lang": "vi",
+      "name": "Tiếng Việt",
+      "path": "out/ep02_vi.srt"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "out/ep02_en.srt"
+    }
+  ],
+  "pin_comment": "Sáng mai thức dậy, nếu được xoay đồng hồ chọn tốc độ cho cả ngày, bạn chọn mức nào?\n⚡ 100x — Xong việc trong 5 phút, đi khắp thế giới\n🐢 0.5x — Kéo dài khoảnh khắc bên người thương\n🎯 Tùy tình huống (kể việc đầu tiên bạn làm ở bên dưới nhé!) 👇"
+}

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NẾU LÀ BẠN · Tập 4 Short</title>
+</head>
+<body>
+<script type="module">
+
+import * as THREE from "/node_modules/three/build/three.module.js";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { clamp, lerp, smoothstep, Easing, createRng } from "/core/runtime/motion.js";
+
+function rrect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function initThree(st) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(st.W, st.H, false);
+  renderer.domElement.style.width = "100%";
+  renderer.domElement.style.height = "100%";
+  renderer.domElement.style.display = "block";
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  st.glContainer.innerHTML = "";
+  st.glContainer.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(56, st.W / st.H, 0.1, 400);
+  return { renderer, scene, camera };
+}
+
+function drawMascot(ctx, cx, cy, scale, t, opts = {}) {
+  const { mood = "normal", raiseHand = 0, pointFront = 0, tilt = 0, lookX = 0, lookY = 0, rimColor = "rgba(255,240,200,0.28)" } = opts;
+  const breath = Math.sin(t * 2.6) * 4.5;
+  const bob = Math.sin(t * 2.0) * 3.0;
+  const blinkCycle = t % 3.4;
+  const isBlinking = blinkCycle > 3.24 && blinkCycle < 3.36 && mood !== "shock";
+
+  ctx.save();
+  ctx.translate(cx, cy + bob);
+  ctx.scale(scale, scale);
+  ctx.rotate(tilt);
+
+  const NAVY = "#141B38", HOODIE = "#FF6B2B", HOODIE_DARK = "#D94E14", HOODIE_LIGHT = "#FF8B52";
+
+  const aura = ctx.createRadialGradient(0, 20, 40, 0, 20, 230);
+  aura.addColorStop(0, rimColor); aura.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(0, 20, 230, 0, Math.PI * 2); ctx.fill();
+
+  ctx.save();
+  ctx.translate(0, breath * 0.5);
+  ctx.fillStyle = HOODIE_DARK; ctx.strokeStyle = NAVY; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.ellipse(0, 74, 88, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = HOODIE;
+  ctx.beginPath();
+  ctx.moveTo(-104, 240); ctx.quadraticCurveTo(-114, 120, -68, 76);
+  ctx.lineTo(68, 76); ctx.quadraticCurveTo(114, 120, 104, 240);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = HOODIE_LIGHT;
+  ctx.beginPath(); ctx.ellipse(-42, 108, 26, 12, -0.35, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = HOODIE_DARK;
+  ctx.beginPath();
+  ctx.moveTo(-58, 218); ctx.lineTo(-44, 152); ctx.lineTo(44, 152); ctx.lineTo(58, 218);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = HOODIE;
+  ctx.beginPath(); ctx.moveTo(-58, 76); ctx.quadraticCurveTo(0, 108, 58, 76); ctx.quadraticCurveTo(0, 92, -58, 76); ctx.fill(); ctx.stroke();
+
+  ctx.strokeStyle = NAVY; ctx.lineWidth = 10; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(-22, 94); ctx.quadraticCurveTo(-26, 122, -20, 146); ctx.moveTo(22, 94); ctx.quadraticCurveTo(26, 122, 20, 146); ctx.stroke();
+  ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(-22, 94); ctx.quadraticCurveTo(-26, 122, -20, 146); ctx.moveTo(22, 94); ctx.quadraticCurveTo(26, 122, 20, 146); ctx.stroke();
+
+  ctx.save();
+  ctx.translate(-86, 106);
+  ctx.rotate(lerp(0.28, 2.35, Easing.easeOutBack(clamp(raiseHand, 0, 1))));
+  ctx.fillStyle = HOODIE; ctx.strokeStyle = NAVY; ctx.lineWidth = 7;
+  rrect(ctx, -20, -14, 42, 94, 20); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(0, 88, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(86, 106);
+  if (pointFront > 0.05) {
+    ctx.rotate(lerp(-0.28, -0.85, Easing.easeOutBack(clamp(pointFront, 0, 1))));
+    ctx.fillStyle = HOODIE; ctx.strokeStyle = NAVY; ctx.lineWidth = 7;
+    rrect(ctx, -22, -14, 42, 84, 20); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(4, 78, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    rrect(ctx, -4, 86, 18, 28, 9); ctx.fill(); ctx.stroke();
+  } else {
+    ctx.rotate(-0.28 + Math.sin(t * 2.2) * 0.04);
+    ctx.fillStyle = HOODIE; ctx.strokeStyle = NAVY; ctx.lineWidth = 7;
+    rrect(ctx, -22, -14, 42, 90, 20); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(0, 84, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(0, -28 + breath * 0.35);
+  ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = NAVY; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.arc(0, 0, 96, 0, Math.PI * 2); ctx.fill();
+  ctx.save(); ctx.clip();
+  ctx.fillStyle = "#E2E8F0"; ctx.beginPath(); ctx.arc(24, 16, 94, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(-8, -8, 92, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = NAVY; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.arc(0, 0, 96, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.fillStyle = "rgba(255, 107, 43, 0.18)";
+  ctx.beginPath(); ctx.ellipse(-48, 22, 16, 9, 0, 0, Math.PI * 2); ctx.ellipse(48, 22, 16, 9, 0, 0, Math.PI * 2); ctx.fill();
+
+  for (const dir of [-1, 1]) {
+    ctx.save(); ctx.translate(dir * 34 + lookX * 5, -4 + lookY * 4);
+    if (isBlinking || mood === "warm") {
+      ctx.strokeStyle = NAVY; ctx.lineWidth = 6.5; ctx.lineCap = "round"; ctx.beginPath();
+      if (mood === "warm" && !isBlinking) ctx.arc(0, 4, 16, Math.PI * 1.12, Math.PI * 1.88);
+      else { ctx.moveTo(-16, 2); ctx.quadraticCurveTo(0, 8, 16, 2); }
+      ctx.stroke();
+    } else {
+      const eyeR = mood === "shock" ? 21 : 18;
+      ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = NAVY; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.ellipse(0, 0, eyeR, mood === "smirk" ? 13 : eyeR * 1.08, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#1E293B"; ctx.beginPath(); ctx.arc(lookX * 3, lookY * 2 + (mood === "smirk" ? 2 : 0), mood === "shock" ? 8 : 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(lookX * 3 - 4, lookY * 2 - 4, 4.2, 0, Math.PI * 2); ctx.fill();
+      if (mood === "smirk") {
+        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(-20, -22, 40, 14);
+        ctx.strokeStyle = NAVY; ctx.lineWidth = 5.5; ctx.beginPath(); ctx.moveTo(-19, -8); ctx.lineTo(19, -8); ctx.stroke();
+      }
+    }
+    ctx.strokeStyle = NAVY; ctx.lineWidth = 5.5; ctx.lineCap = "round"; ctx.beginPath();
+    if (mood === "shock") { ctx.moveTo(-16, -30); ctx.quadraticCurveTo(0, -39, 16, -30); }
+    else if (mood === "determined") { ctx.moveTo(-16, dir === -1 ? -28 : -22); ctx.lineTo(16, dir === -1 ? -22 : -28); }
+    else if (mood === "sad") { ctx.moveTo(-16, dir === -1 ? -22 : -30); ctx.lineTo(16, dir === -1 ? -30 : -22); }
+    else { ctx.moveTo(-15, -26); ctx.quadraticCurveTo(0, -32, 15, -26); }
+    ctx.stroke(); ctx.restore();
+  }
+  ctx.strokeStyle = NAVY; ctx.lineWidth = 5.5; ctx.lineCap = "round"; ctx.beginPath();
+  if (mood === "shock") { ctx.fillStyle = "#991B1B"; ctx.ellipse(0, 34, 13, 16, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+  else if (mood === "smirk") { ctx.moveTo(-18, 30); ctx.quadraticCurveTo(6, 40, 26, 22); ctx.stroke(); }
+  else if (mood === "warm") { ctx.moveTo(-22, 26); ctx.quadraticCurveTo(0, 46, 22, 26); ctx.stroke(); }
+  else if (mood === "sad") { ctx.moveTo(-16, 36); ctx.quadraticCurveTo(0, 24, 16, 36); ctx.stroke(); }
+  else { ctx.moveTo(-16, 30); ctx.quadraticCurveTo(0, 38, 16, 28); ctx.stroke(); }
+  ctx.restore();
+  ctx.restore();
+}
+
+function drawStoryCard(ctx, x, y, w, h, title, subtitle, accentColor, scale = 1, rot = 0, alpha = 1) {
+  if (window.__THUMB_CLEAN__ || alpha <= 0.01 || scale <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x, y); ctx.rotate(rot); ctx.scale(scale, scale);
+  ctx.fillStyle = "rgba(15, 23, 42, 0.34)";
+  rrect(ctx, -w / 2 + 8, -h / 2 + 12, w, h, 26); ctx.fill();
+  ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#141B38"; ctx.lineWidth = 6;
+  rrect(ctx, -w / 2, -h / 2, w, h, 26); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = accentColor;
+  rrect(ctx, -w / 2 + 12, -h / 2 + 12, w - 24, 16, 8); ctx.fill();
+  ctx.fillStyle = "#0F172A"; ctx.font = '900 40px "Segoe UI", Inter, sans-serif';
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(title, 0, subtitle ? -8 : 6);
+  if (subtitle) {
+    ctx.fillStyle = "#475569"; ctx.font = '700 24px "Segoe UI", Inter, sans-serif';
+    ctx.fillText(subtitle, 0, 38);
+  }
+  ctx.restore();
+}
+
+// High-retention Shorts kinetic phrase captions (chunked to <= 8 words per beat, safely above YouTube bottom UI!)
+function splitToChunks(cues) {
+  const out = [];
+  for (const c of cues) {
+    const words = c.text.trim().split(/\s+/);
+    const maxW = 7;
+    const nChunks = Math.max(1, Math.ceil(words.length / maxW));
+    const dur = Math.max(0.4, c.end - c.start);
+    for (let i = 0; i < nChunks; i++) {
+      const slice = words.slice(i * maxW, (i + 1) * maxW).join(" ");
+      out.push({
+        text: slice,
+        start: c.start + (i / nChunks) * dur,
+        end: c.start + ((i + 1) / nChunks) * dur
+      });
+    }
+  }
+  return out;
+}
+
+function drawShortsCaption(ctx, st, t, chunks) {
+  if (window.__THUMB_CLEAN__) return;
+  const active = chunks.find((c) => t >= c.start && t < c.end);
+  if (!active) return;
+  const enter = Easing.easeOutBack(clamp((t - active.start) / 0.14, 0, 1));
+  const exit = clamp((active.end - t) / 0.10, 0, 1);
+  const alpha = Math.min(1, exit);
+  const y = 1485; // Safely above YouTube Shorts bottom title/channel bar (1620-1920)
+  const cx = st.W * 0.47; // Slightly left of center to keep clear of right-side Like/Comment column
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(cx, y);
+  const sc = lerp(0.88, 1.0, enter);
+  ctx.scale(sc, sc);
+
+  ctx.font = '900 44px "Segoe UI", Inter, sans-serif';
+  // Wrap to max 2 lines within 780px
+  const words = active.text.split(" ");
+  const lines = [];
+  let cur = "";
+  for (const w of words) {
+    const test = cur ? cur + " " + w : w;
+    if (ctx.measureText(test).width > 760 && cur) { lines.push(cur); cur = w; }
+    else cur = test;
+  }
+  if (cur) lines.push(cur);
+
+  const lineH = 56;
+  const boxW = Math.min(820, Math.max(...lines.map(l => ctx.measureText(l).width)) + 56);
+  const boxH = lines.length * lineH + 30;
+
+  ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+  ctx.strokeStyle = "#FACC15";
+  ctx.lineWidth = 4;
+  rrect(ctx, -boxW / 2, -boxH / 2, boxW, boxH, 22);
+  ctx.fill(); ctx.stroke();
+
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  lines.forEach((line, idx) => {
+    const ly = (idx - (lines.length - 1) / 2) * lineH;
+    ctx.strokeStyle = "#0F172A"; ctx.lineWidth = 8; ctx.lineJoin = "round";
+    ctx.strokeText(line, 0, ly);
+    ctx.fillStyle = idx === 0 ? "#FFFFFF" : "#FDE047";
+    ctx.fillText(line, 0, ly);
+  });
+  ctx.restore();
+}
+
+function drawFilmGrade(ctx, W, H, tint = "rgba(15,23,42,0.34)") {
+  const vg = ctx.createRadialGradient(W * 0.5, H * 0.48, W * 0.32, W * 0.5, H * 0.48, H * 0.68);
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, tint);
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+}
+
+function drawWarmFlash(ctx, W, H, t, cutTime, dur = 0.35) {
+  const dt = Math.abs(t - cutTime);
+  if (dt < dur) {
+    ctx.fillStyle = `rgba(255, 247, 237, ${(1 - dt / dur) * 0.62})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+
+const DURATION = 53.1;
+const S = [0.1, 4.386, 12.674, 17.854, 23.98, 30.748, 36.514, 44.904];
+const CUES = [{"text": "Sẽ ra sao nếu mỗi ngày bạn có đúng một lần bấm nút quay ngược thời gian sáu mươi giây?", "start": 0.1, "end": 3.636}, {"text": "Tuần đầu tiên, bạn dùng nó cho những chuyện nhỏ nhặt: cứu ly trà sữa vừa rơi xuống đất, né vũng nước bắn lên áo, hay rút lại một câu lỡ miệng trước cả lớp.", "start": 4.386, "end": 11.919}, {"text": "Bạn bắt đầu nghĩ rằng mình là người hoàn hảo nhất thế giới, vì chẳng bao giờ phạm sai lầm nữa.", "start": 12.674, "end": 17.1}, {"text": "Cho đến một chiều mưa ở nhà ga, bạn mải nhìn điện thoại mà không kịp ôm người thân trước khi cánh cửa tàu đóng sập lại.", "start": 17.854, "end": 23.226}, {"text": "Con tàu lăn bánh, và bạn chợt nhớ ra: hôm nay bạn đã lỡ dùng mất sáu mươi giây hồi sáng chỉ để tránh một pha trượt chân nhỏ.", "start": 23.98, "end": 29.994}, {"text": "Lần đầu tiên, nút bấm trên cổ tay bạn tối đen, và bạn đứng lặng nhìn chuyến tàu khuất dần sau màn mưa.", "start": 30.748, "end": 35.759}, {"text": "Từ ngày hôm sau, bạn không còn vội bấm nút tua ngược nữa. Bạn học cách sống thật trọn vẹn trong từng phút hiện tại, để chẳng bao giờ phải hối tiếc.", "start": 36.514, "end": 44.149}, {"text": "Còn bạn, nếu hôm nay có đúng một lần quay ngược sáu mươi giây, bạn sẽ giữ nó cho khoảnh khắc nào? Kể lại bên dưới nhé!", "start": 44.904, "end": 51.936}];
+const CHUNKS = splitToChunks(CUES);
+const st = new ExplainerStage({ id: "ep04-short-9x16", title: "Quay Ngược 60 Giây #shorts", duration: DURATION, fps: 30, aspect: "9:16", bg: "#0F172A" });
+const { renderer, scene, camera } = initThree(st);
+scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 1.1));
+const dl = new THREE.DirectionalLight(0xffedd5, 2.0); dl.position.set(10, 14, 12); scene.add(dl);
+
+const clockGroup = new THREE.Group(); scene.add(clockGroup);
+const rmats = [0xfbbf24, 0x38bdf8, 0xff6b2b].map(c => new THREE.MeshStandardMaterial({ color: c, metalness: 0.6, roughness: 0.25 }));
+const clockRings = [];
+for (let i = 0; i < 8; i++) {
+  const r = new THREE.Mesh(new THREE.TorusGeometry(2.0 + i * 0.85, 0.08, 16, 64), rmats[i % 3]);
+  r.position.z = -i * 2.5; clockGroup.add(r); clockRings.push(r);
+}
+
+const stationGroup = new THREE.Group(); scene.add(stationGroup);
+const plat = new THREE.Mesh(new THREE.BoxGeometry(60, 1, 14), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+plat.position.set(0, -0.5, 4); stationGroup.add(plat);
+const train = new THREE.Group(); stationGroup.add(train);
+const bmat = new THREE.MeshStandardMaterial({ color: 0x334155 }), wmat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfacc15, emissiveIntensity: 1.5 });
+for (let car = 0; car < 4; car++) {
+  const cx = car * 15 - 12;
+  const cm = new THREE.Mesh(new THREE.BoxGeometry(13.8, 3.6, 3.2), bmat); cm.position.set(cx, 2.0, -4.5); train.add(cm);
+  for (let w = 0; w < 4; w++) {
+    const wm = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.35), wmat); wm.position.set(cx - 4.5 + w * 3.0, 2.35, -2.88); train.add(wm);
+  }
+}
+const r4 = createRng(404);
+const RAIN = Array.from({ length: 75 }, () => ({ x0: r4() * 1080, y0: r4() * 1920, sp: 900 + r4() * 450, len: 30 + r4() * 24 }));
+
+st.start((t, s) => {
+  const ctx = s.ctx, W = s.W, H = s.H;
+  const c1 = S[3] || 18.0, c2 = S[6] || 39.0, c3 = S[7] || 46.0;
+
+  if (t < c1) {
+    clockGroup.visible = true; stationGroup.visible = false;
+    scene.background = new THREE.Color(0x0284c7); scene.fog = new THREE.FogExp2(0x0369a1, 0.03);
+    clockRings.forEach((r, i) => { r.rotation.z = -t * (0.5 + i * 0.1) * (i % 2 === 0 ? 1 : -1); });
+    camera.position.set(Math.sin(t * 0.35) * 1.2, Math.cos(t * 0.28) * 0.6, 7.6); camera.lookAt(0, 0, -10);
+    renderer.render(scene, camera);
+
+    st.drawChip("QUAY NGƯỢC 60 GIÂY · 1 LẦN/NGÀY", W * 0.50, 155, { bg: "#FF6B2B", color: "#FFFFFF", size: 36, padX: 30, padY: 16, align: "center", family: '"Segoe UI", Inter, sans-serif' });
+    drawStoryCard(ctx, W * 0.50, 415, 760, 154, "↺ 60 GIÂY · 0 SAI LẦM!", "CỨU TRÀ SỮA · RÚT LẠI LỜI LỠ MIỆNG", "#0EA5E9", 1, 0, 1);
+    drawMascot(ctx, W * 0.48, 1140, 1.55, t, { mood: "smirk", raiseHand: t > 4.5 ? 1 : 0 });
+  } else if (t < c2) {
+    clockGroup.visible = false; stationGroup.visible = true;
+    scene.background = new THREE.Color(0x0f172a); scene.fog = new THREE.FogExp2(0x1e293b, 0.032);
+    const p = clamp((t - c1) / (c2 - c1), 0, 1);
+    train.position.x = lerp(4, -36, Easing.easeInCubic(p));
+    camera.position.set(lerp(1.2, -2.0, p), lerp(2.8, 4.4, p), lerp(7.0, 14.0, p)); camera.lookAt(-2, 2.2, -4);
+    renderer.render(scene, camera);
+
+    ctx.strokeStyle = "rgba(186,230,253,0.36)"; ctx.lineWidth = 2.5;
+    for (const r of RAIN) {
+      const rx = ((r.x0 - t * 180) % W + W) % W, ry = ((r.y0 + t * r.sp) % H);
+      ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 10, ry + r.len); ctx.stroke();
+    }
+    const isEmpty = t > (S[4] || (c1 + 7.0));
+    st.drawChip(isEmpty ? "0/1 LƯỢT · NÚT BẤM TỐI ĐEN" : "CHIỀU MƯA NHÀ GA · CHUYẾN TÀU CUỐI", W * 0.50, 155, {
+      bg: isEmpty ? "#334155" : "#DC2626", color: "#FFFFFF", size: 35, padX: 28, padY: 16, align: "center", family: '"Segoe UI", Inter, sans-serif'
+    });
+    drawStoryCard(ctx, W * 0.50, 415, 760, 154, isEmpty ? "ĐÃ HẾT LƯỢT HÔM NAY!" : "CÁNH CỬA TÀU ĐÓNG SẬP", isEmpty ? "DÙNG MẤT HỒI SÁNG RỒI..." : "KHÔNG KỊP ÔM NGƯỜI THÂN", "#64748B", 1, 0, 1);
+    drawMascot(ctx, W * 0.48, 1140, 1.55, t, { mood: isEmpty ? "sad" : "shock" });
+  } else {
+    clockGroup.visible = true; stationGroup.visible = false;
+    const isQ = t >= c3;
+    scene.background = new THREE.Color(0xfb923c); scene.fog = new THREE.FogExp2(0xfde68a, 0.032);
+    clockRings.forEach(r => { r.rotation.z = t * 0.12; });
+    camera.position.set(0, 1.0, 9.5); camera.lookAt(0, 0, -10);
+    renderer.render(scene, camera);
+
+    st.drawChip(isQ ? "BẠN SẼ GIỮ 60 GIÂY CHO AI?" : "SỐNG TRỌN TỪNG PHÚT HIỆN TẠI", W * 0.50, 155, { bg: "#141B38", color: "#FDE047", size: 36, padX: 30, padY: 16, align: "center", family: '"Segoe UI", Inter, sans-serif' });
+    drawStoryCard(ctx, W * 0.50, 415, 780, 158, isQ ? "GIỮ 60 GIÂY CHO KHOẢNH KHẮC NÀO?" : "ĐỪNG ĐỂ PHẢI HỐI TIẾC", isQ ? "KỂ LẠI BÊN DƯỚI NHÉ! · NẾU LÀ BẠN" : "HIỆN TẠI LÀ QUÝ GIÁ NHẤT", "#FF6B2B", 1, 0, 1);
+    drawMascot(ctx, W * 0.48, 1140, 1.55, t, { mood: isQ ? "smirk" : "warm", pointFront: isQ ? clamp((t - c3)/0.6, 0, 1) : 0 });
+  }
+  drawFilmGrade(ctx, W, H, "rgba(15,23,42,0.28)");
+  drawShortsCaption(ctx, st, t, CHUNKS);
+  drawWarmFlash(ctx, W, H, t, c1); drawWarmFlash(ctx, W, H, t, c2);
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "episode_id": "ep05-nghe-thay-suy-nghi",
+  "video_path": "out/ep05-nghe-thay-suy-nghi-1080p.mp4",
+  "thumbnail_path": "out/poster.jpg",
+  "title": "Sẽ Ra Sao Nếu Bạn Nghe Thấy SUY NGHĨ THẬT Của Mọi Người Trong 5 Mét?",
+  "description": "Mỗi khi ai đó bước vào vòng tròn 5 mét quanh bạn, mọi suy nghĩ giấu kín của họ đều vang lên rõ mồn một.\n\nBạn tưởng đó là siêu năng lực đọc vị thiên hạ — cho đến khi bạn bước ra phố đông. Bạn có dám sở hữu năng lực này không? Bình luận bên dưới nhé!",
+  "tags": [
+    "nếu là bạn",
+    "đọc suy nghĩ người khác",
+    "siêu năng lực tâm trí",
+    "sẽ ra sao nếu",
+    "hoạt hình kể chuyện",
+    "what if you"
+  ],
+  "category_id": "24",
+  "default_language": "vi",
+  "default_audio_language": "vi",
+  "made_for_kids": false,
+  "publish_at": "2026-12-29T19:00:00+07:00",
+  "subtitles": [
+    {
+      "lang": "vi",
+      "name": "Tiếng Việt",
+      "path": "out/ep05_vi.srt"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "out/ep05_en.srt"
+    }
+  ],
+  "pin_comment": "Nếu được tặng năng lực nghe thấy SUY NGHĨ THẬT trong bán kính 5 mét (nhưng KHÔNG TẮT ĐƯỢC), bạn có nhận không?\n✅ Nhận ngay — biết hết ai thật lòng\n❌ Từ chối — nghe nhiều quá sẽ mệt đầu\nBình luận lựa chọn của bạn nhé! 👇"
+}

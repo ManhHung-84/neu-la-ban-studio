@@ -1,0 +1,33 @@
+{
+  "episode_id": "ep04-quay-nguoc-60-giay",
+  "video_path": "out/ep04-quay-nguoc-60-giay-1080p.mp4",
+  "thumbnail_path": "out/poster.jpg",
+  "title": "Sẽ Ra Sao Nếu Bạn Quay Ngược Thời Gian Được Đúng 60 GIÂY Mỗi Ngày?",
+  "description": "Mỗi ngày bạn chỉ có đúng 1 lần bấm nút quay ngược 60 giây. Nghe tưởng nhỏ, nhưng chỉ 1 phút thôi cũng đủ thay đổi cả cuộc đời bạn.\n\nNếu hôm nay nút 60 giây sáng lên trên tay bạn, bạn sẽ giữ nó cho khoảnh khắc nào? Bình luận bên dưới nhé!",
+  "tags": [
+    "nếu là bạn",
+    "quay ngược thời gian 60 giây",
+    "siêu năng lực thời gian",
+    "sẽ ra sao nếu",
+    "hoạt hình kể chuyện",
+    "what if you"
+  ],
+  "category_id": "24",
+  "default_language": "vi",
+  "default_audio_language": "vi",
+  "made_for_kids": false,
+  "publish_at": "2026-12-28T19:00:00+07:00",
+  "subtitles": [
+    {
+      "lang": "vi",
+      "name": "Tiếng Việt",
+      "path": "out/ep04_vi.srt"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "out/ep04_en.srt"
+    }
+  ],
+  "pin_comment": "Nếu hôm nay bạn có đúng 1 lần bấm nút quay ngược 60 GIÂY, bạn sẽ dùng vào việc gì?\n😂 Né 1 pha quê độ / lỡ miệng\n📈 Chốt 1 quyết định quan trọng\n❤️ Gặp hoặc nói lời quan trọng với 1 người (kể bên dưới nhé!) 👇"
+}

@@ -1,0 +1,15 @@
+# OAuth credentials & tokens (NEVER commit)
+tools/credentials/
+*client_secret*.json
+token.json
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Large media renders (store in Google Drive or local disk)
+*.mp4
+*.wav
+*.mp3
+*.png
+!brand-kit/*.png

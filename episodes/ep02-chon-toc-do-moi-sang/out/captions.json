@@ -1,0 +1,48 @@
+{
+  "duration": 58.128,
+  "total_duration": 59.3,
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+11%",
+  "cues": [
+    {
+      "text": "Nếu mỗi sáng thức dậy, bạn được xoay một chiếc đồng hồ để tự chọn tốc độ của mình trong ngày hôm đó. Sáng nay, bạn chọn 500 kilômét một giờ.",
+      "start": 0.1,
+      "end": 7.922
+    },
+    {
+      "text": "Trên đường chạy thể dục, cậu bạn hay bắt nạt mới bước được ba bước, thì bạn đã chạy xong cả vòng sân và đứng cầm dây về đích chờ sẵn.",
+      "start": 8.676,
+      "end": 15.039
+    },
+    {
+      "text": "Cả trường chết lặng nhìn đồng hồ bấm giờ: hai phẩy chín giây, trong khi người về nhì mất tới năm mươi hai giây.",
+      "start": 15.793,
+      "end": 20.759
+    },
+    {
+      "text": "Những ngày sau đó, bạn làm bài kiểm tra trong mười giây, dọn sạch nhà trong nửa phút, và đi khắp thành phố trước khi ly cà phê kịp nguội.",
+      "start": 21.514,
+      "end": 27.843
+    },
+    {
+      "text": "Mọi thứ đều nhanh hơn, nhưng kỳ lạ thay, bạn bắt đầu thấy thế giới xung quanh đứng im lạnh lẽo, và không ai theo kịp câu chuyện của bạn.",
+      "start": 28.597,
+      "end": 35.129
+    },
+    {
+      "text": "Cho đến một buổi tối, bạn thử xoay kim đồng hồ ngược lại về mức không phẩy năm lần, chậm hơn bình thường một nửa.",
+      "start": 35.883,
+      "end": 41.289
+    },
+    {
+      "text": "Lần đầu tiên sau nhiều năm, bạn nghe rõ tiếng cười trong bữa cơm tối, và nhận ra: siêu năng lực thật sự không phải là đi thật nhanh, mà là biết lúc nào nên chậm lại.",
+      "start": 42.043,
+      "end": 49.87
+    },
+    {
+      "text": "Còn bạn, nếu sáng mai được chọn tốc độ cho riêng mình, bạn sẽ chọn nhanh gấp trăm lần hay chậm lại một nửa? Kể lại bên dưới nhé!",
+      "start": 50.624,
+      "end": 58.128
+    }
+  ]
+}

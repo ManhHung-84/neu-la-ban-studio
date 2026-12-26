@@ -1,0 +1,48 @@
+{
+  "duration": 51.936,
+  "total_duration": 53.1,
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+11%",
+  "cues": [
+    {
+      "text": "Sẽ ra sao nếu mỗi ngày bạn có đúng một lần bấm nút quay ngược thời gian sáu mươi giây?",
+      "start": 0.1,
+      "end": 3.636
+    },
+    {
+      "text": "Tuần đầu tiên, bạn dùng nó cho những chuyện nhỏ nhặt: cứu ly trà sữa vừa rơi xuống đất, né vũng nước bắn lên áo, hay rút lại một câu lỡ miệng trước cả lớp.",
+      "start": 4.386,
+      "end": 11.919
+    },
+    {
+      "text": "Bạn bắt đầu nghĩ rằng mình là người hoàn hảo nhất thế giới, vì chẳng bao giờ phạm sai lầm nữa.",
+      "start": 12.674,
+      "end": 17.1
+    },
+    {
+      "text": "Cho đến một chiều mưa ở nhà ga, bạn mải nhìn điện thoại mà không kịp ôm người thân trước khi cánh cửa tàu đóng sập lại.",
+      "start": 17.854,
+      "end": 23.226
+    },
+    {
+      "text": "Con tàu lăn bánh, và bạn chợt nhớ ra: hôm nay bạn đã lỡ dùng mất sáu mươi giây hồi sáng chỉ để tránh một pha trượt chân nhỏ.",
+      "start": 23.98,
+      "end": 29.994
+    },
+    {
+      "text": "Lần đầu tiên, nút bấm trên cổ tay bạn tối đen, và bạn đứng lặng nhìn chuyến tàu khuất dần sau màn mưa.",
+      "start": 30.748,
+      "end": 35.759
+    },
+    {
+      "text": "Từ ngày hôm sau, bạn không còn vội bấm nút tua ngược nữa. Bạn học cách sống thật trọn vẹn trong từng phút hiện tại, để chẳng bao giờ phải hối tiếc.",
+      "start": 36.514,
+      "end": 44.149
+    },
+    {
+      "text": "Còn bạn, nếu hôm nay có đúng một lần quay ngược sáu mươi giây, bạn sẽ giữ nó cho khoảnh khắc nào? Kể lại bên dưới nhé!",
+      "start": 44.904,
+      "end": 51.936
+    }
+  ]
+}
